@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RHS Contabilidade</title>
+
+  <!-- Fontes e ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__overlay"></div>
+
+    <div class="container hero__content">
+      <div class="brand">
+        <span class="brand__sigla">RHS</span>
+        <span class="brand__sub">Contabilidade</span>
+      </div>
+
+      <h1 class="hero__title">
+        Soluções Contábeis para o seu<br>
+        <span>Negócio</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        Experiência e compromisso com a saúde financeira da sua<br class="hide-sm">
+        empresa.
+      </p>
+
+       <div class="hero__actions">
+          <a class="btn btn--primary"
+             href="https://wa.me/5511995101398?text=Olá,%20gostaria%20de%20falar%20com%20a%20RHS%20Contabilidade"
+             target="_blank" rel="noopener">
+            Entre em Contato
+          </a>
+
+
+        <!-- <form class="pill-form" onsubmit="event.preventDefault();"> 
+          <input type="text" placeholder="Seu e-mail (opcional)" aria-label="Seu e-mail">
+          <button class="pill-form__send" title="Enviar" aria-label="Enviar">
+            <i class="fa-solid fa-arrow-right-long"></i>
+          </button>
+        </form>
+      </div>
+ -->
+      <div class="hero__contacts">
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>(11) 9 9651-0398</span>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-brands fa-instagram"></i>
+          <a href="https://www.instagram.com/rhs.consultoria.empresarial/" target="_blank" rel="noopener">
+            @rhs.contabilidade
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-regular fa-envelope"></i>
+          <a href="mailto:rhscontabilidade@outlook.com">
+            rhscontabilidade@outlook.com
+          </a>
+        </div>
+      </div>
+
+      <p class="trust-text">
+        Atendimento em todo o Brasil • Escritório com mais de 10 anos de experiência
+      </p>
+    </div>
+  </header>
+
+  <!-- SEÇÃO DE SERVIÇOS -->
+  <section class="servicos">
+    <div class="container">
+      <h2 class="servicos__titulo">Nossos Serviços</h2>
+
+      <div class="servicos__grid">
+        <article class="servico-card">
+          <i class="fa-solid fa-building"></i>
+          <h3>Abertura de Empresas</h3>
+          <p>Orientamos e cuidamos de todo o processo de formalização da sua empresa com agilidade e segurança.</p>
+        </article>
+
+        <article class="servico-card">
+          <i class="fa-solid fa-calculator"></i>
+          <h3>Contabilidade Fiscal</h3>
+          <p>Gestão completa das obrigações fiscais, escrituração e declarações, mantendo tudo em dia com o fisco.</p>
+        </article>
+
+        <article class="servico-card">
+          <i class="fa-solid fa-users-gear"></i>
+          <h3>Departamento Pessoal</h3>
+          <p>Folha de pagamento, admissões, rescisões e encargos trabalhistas sempre com precisão e conformidade.</p>
+        </article>
+
+        <article class="servico-card">
+          <i class="fa-solid fa-chart-line"></i>
+          <h3>Consultoria Financeira</h3>
+          <p>Análises e estratégias para otimizar custos, maximizar lucros e impulsionar o crescimento da sua empresa.</p>
+        </article>
+
+        <article class="servico-card">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <h3>Gestão Tributária</h3>
+          <p>Planejamento tributário personalizado para reduzir impostos e aumentar a eficiência do seu negócio.</p>
+        </article>
+
+        <article class="servico-card">
+          <i class="fa-solid fa-handshake"></i>
+          <h3>Assessoria Contínua</h3>
+          <p>Suporte contábil constante para tomada de decisões mais assertivas e sustentáveis.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- FORMULÁRIO DE CONTATO -->
+<section class="contato">
+  <div class="container">
+    <h2 class="contato__titulo">Entre em Contato</h2>
+
+    <form class="contato__form" onsubmit="enviarEmail(event)">
+      <input type="text" name="nome" placeholder="Seu nome" required aria-label="Nome">
+      <input type="email" name="email" placeholder="Seu e-mail" required aria-label="E-mail">
+      <input type="tel" name="telefone" placeholder="Seu telefone" aria-label="Telefone">
+      <button type="submit" class="btn btn--primary">Enviar</button>
+    </form>
+  </div>
+</section>
+
+<script>
+function enviarEmail(event) {
+  event.preventDefault();
+  const form = event.target;
+  const nome = form.nome.value;
+  const email = form.email.value;
+  const telefone = form.telefone.value;
+
+  // Cria o link mailto com os dados do formulário
+  const assunto = encodeURIComponent('Novo contato pelo site');
+  const corpo = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\nTelefone: ${telefone}`);
+  window.location.href = `mailto:rhscontabilidade@outlook.com?subject=${assunto}&body=${corpo}`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+:root{
+  --accent:#f26c00;
+  --text:#ffffff;
+  --muted:#cbd5e1;
+}
+
+*{box-sizing:border-box; transition:all 0.25s ease}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin-inline:auto;
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+
+  /* agora só a imagem */
+  background:url("contador.png") center/cover no-repeat;
+  background-attachment:fixed;
+}
+
+.hero__overlay{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.hero__content{
+  position:relative;
+  z-index:1;
+  padding:56px 0 20px;
+  gap:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-shadow:0 2px 6px rgba(0,0,0,0.45); /* para legibilidade sobre a imagem */
+}
+
+/* ===== BRAND ===== */
+.brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  margin-bottom:8px;
+}
+.brand__sigla{
+  font-weight:800;
+  font-size:clamp(40px,10vw,72px);
+  letter-spacing:.5px;
+  color:var(--accent);
+}
+.brand__sub{
+  font-weight:600;
+  font-size:clamp(14px,2.6vw,20px);
+  opacity:.9;
+}
+
+/* ===== TITLES ===== */
+.hero__title{
+  font-size:clamp(24px,6vw,56px);
+  line-height:1.1;
+  margin:10px 0 4px;
+  font-weight:800;
+}
+.hero__subtitle{
+  color:var(--muted);
+  font-size:clamp(13px,3.5vw,20px);
+  margin:6px 0 22px;
+  max-width:42ch;
+  letter-spacing:.3px;
+}
+
+/* ===== ACTIONS ===== */
+.hero__actions{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:40px;
+}
+.btn{
+  width:100%;
+  max-width:520px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px 22px;
+  border-radius:999px;
+  font-weight:800;
+  letter-spacing:.2px;
+  text-decoration:none;
+  border:0;
+  cursor:pointer;
+}
+.btn--primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 8px 24px rgba(242,108,0,.35);
+}
+.btn--primary:hover{
+  box-shadow:0 0 20px rgba(242,108,0,0.5);
+  transform:scale(1.03);
+}
+
+/* ===== FORM ===== */
+.pill-form{
+  width:100%;
+  max-width:520px;
+  display:flex;
+  align-items:center;
+  background:#fff;
+  border-radius:999px;
+  padding:6px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+.pill-form input{
+  flex:1;
+  border:0;
+  outline:none;
+  background:transparent;
+  padding:12px 14px 12px 16px;
+  font-size:16px;
+  color:#0f172a;
+}
+.pill-form__send{
+  border:0;
+  background:#eef2ff;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.pill-form__send i{
+  color:#1e293b;
+  font-size:18px;
+}
+
+/* ===== CONTATO ===== */
+.hero__contacts{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  padding-top:14px;
+  margin-top:8px;
+  border-top:1px solid rgba(255,255,255,.2);
+}
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:15px;
+}
+.contact-item a{
+  color:var(--muted);
+  text-decoration:none;
+}
+.contact-item:hover i{
+  color:var(--accent);
+  transform:scale(1.2);
+}
+.contact-item a:hover{
+  color:var(--accent);
+  text-decoration:underline;
+}
+.trust-text{
+  margin-top:14px;
+  color:#fff;
+  font-size:14px;
+  opacity:.9;
+  text-shadow:0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ===== SERVIÇOS ===== */
+.servicos{
+  background:#f8fafc;
+  color:#0f172a;
+  padding:80px 0;
+  text-align:center;
+}
+.servicos__titulo{
+  font-size:clamp(24px,4vw,36px);
+  font-weight:800;
+  margin-bottom:48px;
+  color:#1d3553;
+}
+.servicos__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;
+}
+.servico-card{
+  background:#fff;
+  border-radius:16px;
+  padding:32px 24px;
+  box-shadow:0 8px 20px rgba(0,0,0,.05);
+  transition:all .3s ease;
+}
+.servico-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+.servico-card i{
+  color:var(--accent);
+  font-size:36px;
+  margin-bottom:16px;
+}
+.servico-card h3{
+  font-size:20px;
+  margin:10px 0 8px;
+  font-weight:700;
+}
+.servico-card p{
+  font-size:15px;
+  line-height:1.5;
+  color:#475569;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+.hide-sm{display:none}
+@media (min-width:560px){
+  .hero__subtitle{max-width:60ch}
+  .hero__actions{flex-direction:row; flex-wrap:wrap}
+  .btn{width:auto}
+  .pill-form{max-width:440px}
+  .hide-sm{display:inline}
+}
+@media (min-width:768px){
+  .hero__content{padding:72px 0 24px}
+  .hero__actions{margin-bottom:56px; gap:18px}
+  .hero__contacts{flex-direction:row; flex-wrap:wrap}
+}
+@media (min-width:1024px){
+  .container{width:min(1120px,90%)}
+  .brand__sigla{font-size:72px}
+  .brand__sub{font-size:20px}
+  .hero__subtitle{font-size:clamp(16px,1.6vw,20px)}
+  .pill-form{max-width:520px}
+}
+/* ===== FORMULÁRIO DE CONTATO ===== */
+
+.contato {
+  background: #1d3553;
+  color: #fff;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.contato__titulo {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  margin-bottom: 32px;
+  color: var(--accent);
+}
+
+.contato__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;              /* mais espaço entre campos */
+  align-items: center;
+  max-width: 1250px;       /* aumenta área do formulário */
+  margin-inline: auto;
+}
+
+.contato__form input {
+  width: 100%;
+  padding: 20px 24px;     /* aumenta altura e preenchimento interno */
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  font-size: 18px;        /* fonte maior para melhor visualização */
+  color: #0f172a;
+  min-height: 70px;       /* deixa campo mais alto que o botão */
+  box-sizing: border-box; /* garante que padding não quebre o layout */
+}
+
+.contato__form button {
+  width: 100%;
+  max-width: 240px;
+  padding: 16px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(242,108,0,0.35);
+  transition: all 0.25s ease;
+}
+
+.contato__form button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(242,108,0,0.5);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (min-width: 560px) {
+  .contato__form {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .contato__form input {
+    flex: 1;
+  }
+
+  .contato__form button {
+    flex-shrink: 0;
+  }
+}
